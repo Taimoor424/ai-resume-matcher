@@ -3,6 +3,10 @@
 
 :root {
   color-scheme: light dark;
+  --hero: #15295c;
+  --hero-muted: #c3d0ef;
+  --hero-ring: #2b4794;
+  --card-shadow: 0 1px 2px rgb(20 32 66 / 0.06), 0 12px 32px -8px rgb(20 32 66 / 0.16);
   --page: #f3f5f8;
   --surface: #ffffff;
   --sunken: #f7f8fa;
@@ -24,6 +28,10 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --hero: #14203f;
+    --hero-muted: #b3c0de;
+    --hero-ring: #26396b;
+    --card-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.5);
     --page: #0e1116;
     --surface: #171b22;
     --sunken: #11151b;
@@ -46,6 +54,10 @@
 
 @theme inline {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-hero: var(--hero);
+  --color-hero-muted: var(--hero-muted);
+  --color-hero-ring: var(--hero-ring);
+  --shadow-card: var(--card-shadow);
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-sunken: var(--sunken);

@@ -1,12 +1,26 @@
+import { Gauge, ListChecks, PenLine } from "lucide-react";
+
 import type { Analysis } from "../api";
 import { KeywordBreakdown } from "./KeywordBreakdown";
 import { ScoreRing } from "./ScoreRing";
 
 export function EmptyResults() {
   const outputs = [
-    ["Match score", "How closely the wording of the two documents overlaps."],
-    ["Key terms", "The 15 heaviest terms in the job description, found or missing."],
-    ["Next step", "Which missing terms to consider adding first."],
+    {
+      Icon: Gauge,
+      term: "Match score",
+      description: "How closely the wording of the two documents overlaps.",
+    },
+    {
+      Icon: ListChecks,
+      term: "Key terms",
+      description: "The 15 heaviest terms in the job description, found or missing.",
+    },
+    {
+      Icon: PenLine,
+      term: "Next step",
+      description: "Which missing terms to consider adding first.",
+    },
   ];
   return (
     <div>
@@ -14,10 +28,15 @@ export function EmptyResults() {
       <p className="mt-2 text-muted">
         Add a resume and a job description, or load both samples to see how it works.
       </p>
-      <dl className="mt-8 divide-y divide-line border-y border-line">
-        {outputs.map(([term, description]) => (
-          <div key={term} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr] sm:gap-4">
-            <dt className="font-medium">{term}</dt>
+      <dl className="mt-8 space-y-6">
+        {outputs.map(({ Icon, term, description }) => (
+          <div key={term} className="relative min-h-11 pl-15">
+            <dt className="font-medium">
+              <span className="absolute top-0.5 left-0 grid size-11 place-items-center rounded-lg bg-accent-soft text-accent">
+                <Icon size={20} aria-hidden />
+              </span>
+              {term}
+            </dt>
             <dd className="text-muted">{description}</dd>
           </div>
         ))}

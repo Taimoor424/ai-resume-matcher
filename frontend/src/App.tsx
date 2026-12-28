@@ -1,4 +1,4 @@
-import { CircleAlert, LoaderCircle } from "lucide-react";
+import { ArrowRight, CircleAlert, LoaderCircle } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { analyzeResume, validateResume, type Analysis } from "./api";
@@ -91,25 +91,46 @@ export default function App() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <header className="max-w-2xl">
-        <p className="flex items-center gap-2 font-medium">
-          <img src="/favicon.svg" alt="" className="size-6" />
-          Resume Matcher
-        </p>
-        <h1 className="mt-6 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          See how well a resume fits the job
-        </h1>
-        <p className="mt-3 text-lg text-muted text-pretty">
-          Compare a resume with a job description and find the key terms it's missing.
-        </p>
+    <>
+      <header className="relative overflow-hidden bg-hero text-white">
+        <svg
+          viewBox="0 0 120 120"
+          aria-hidden
+          className="absolute -top-24 -right-16 hidden size-[30rem] md:block"
+          fill="none"
+          strokeWidth="11"
+        >
+          <circle cx="60" cy="60" r="48" className="stroke-hero-ring" opacity="0.45" />
+          <circle
+            cx="60"
+            cy="60"
+            r="48"
+            pathLength={100}
+            strokeDasharray="42 100"
+            strokeLinecap="round"
+            transform="rotate(75 60 60)"
+            className="stroke-hero-ring"
+          />
+        </svg>
+        <div className="relative mx-auto max-w-6xl px-4 pt-8 pb-28 sm:px-6 sm:pt-10 sm:pb-32">
+          <p className="flex items-center gap-2 font-medium">
+            <img src="/favicon.svg" alt="" className="size-6" />
+            Resume Matcher
+          </p>
+          <h1 className="mt-8 max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+            See how well a resume fits the job
+          </h1>
+          <p className="mt-4 max-w-2xl text-lg text-hero-muted text-pretty">
+            Compare a resume with a job description and find the key terms it's missing.
+          </p>
+        </div>
       </header>
 
-      <main className="mt-8 grid items-start gap-6 sm:mt-10 lg:grid-cols-[5fr_6fr]">
+      <main className="relative mx-auto -mt-16 grid max-w-6xl items-start gap-6 px-4 pb-12 sm:px-6 lg:grid-cols-[5fr_6fr]">
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="space-y-6 rounded-xl border border-line bg-surface p-5 sm:p-6"
+          className="space-y-6 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6"
         >
           <div>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -177,6 +198,7 @@ export default function App() {
           >
             {loading && <LoaderCircle size={18} className="animate-spin" aria-hidden />}
             {loading ? "Analyzing…" : "Analyze match"}
+            {!loading && <ArrowRight size={18} aria-hidden />}
           </button>
           <p className="text-sm text-muted">
             Your resume is only used for this comparison and isn't stored.
@@ -188,7 +210,7 @@ export default function App() {
           aria-label="Results"
           aria-live="polite"
           aria-busy={loading}
-          className="scroll-mt-4 rounded-xl border border-line bg-surface p-5 sm:p-8"
+          className="scroll-mt-4 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-8"
         >
           {loading ? (
             <LoadingResults />
@@ -199,6 +221,6 @@ export default function App() {
           )}
         </section>
       </main>
-    </div>
+    </>
   );
 }

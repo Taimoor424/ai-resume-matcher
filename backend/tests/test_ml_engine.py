@@ -14,6 +14,12 @@ def test_tokenize_drops_contact_details_and_expands_ligatures():
     assert tokenize("me@mail.com https://x.dev/cv \ufb01nance") == ["finance"]
 
 
+@pytest.mark.parametrize("apostrophe", ["'", "\u2019"])
+def test_tokenize_leaves_no_contraction_fragments(apostrophe):
+    text = "You'll lead, we've grown, don't wait: our client's Python"
+    assert tokenize(text.replace("'", apostrophe)) == ["lead", "grown", "wait", "client", "python"]
+
+
 def test_identical_text_scores_100():
     result = analyze("Python FastAPI SQL", "Python FastAPI SQL")
     assert result["match_score"] == 100

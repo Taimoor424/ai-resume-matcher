@@ -25,6 +25,10 @@ STOP_WORDS = (ENGLISH_STOP_WORDS - {"system"}) | JOB_POSTING_FILLER
 
 URL_OR_EMAIL = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+")
 
+# "you'll" -> "you", "company's" -> "company"; "don't" and the like are dropped whole.
+NEGATION = re.compile(r"\b\w+n['\u2019]t\b")
+CONTRACTION_ENDING = re.compile(r"(?<=\w)['\u2019](?:ll|re|ve|s|d|m)\b")
+
 # Technical terms that plain punctuation stripping would destroy come first.
 TOKEN = re.compile(
     r"""
@@ -47,6 +51,7 @@ def tokenize(text: str) -> list[str]:
     # NFKC expands ligatures (e.g. the single "fi" glyph) that PDFs often contain.
     text = unicodedata.normalize("NFKC", text).lower()
     text = URL_OR_EMAIL.sub(" ", text)
+    text = CONTRACTION_ENDING.sub("", NEGATION.sub(" ", text))
     return [
         token
         for token in TOKEN.findall(text)

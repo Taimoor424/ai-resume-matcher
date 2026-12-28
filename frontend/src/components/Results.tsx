@@ -1,8 +1,57 @@
-import { Gauge, ListChecks, PenLine } from "lucide-react";
+import { Check, Gauge, ListChecks, PenLine, Plus } from "lucide-react";
 
 import type { Analysis } from "../api";
 import { KeywordBreakdown } from "./KeywordBreakdown";
 import { ScoreRing } from "./ScoreRing";
+
+/** A miniature of the real result for the sample data. Decorative, so hidden from screen readers. */
+function ExampleResult() {
+  const ring = { cx: 40, cy: 40, r: 34, fill: "none", strokeWidth: 7 };
+  const terms = [
+    { term: "python", found: true },
+    { term: "fastapi", found: true },
+    { term: "docker", found: true },
+    { term: "aws", found: false },
+    { term: "kubernetes", found: false },
+  ];
+  return (
+    <div className="mt-6 rounded-lg bg-sunken p-4" aria-hidden>
+      <p className="text-sm text-muted">Example result</p>
+      <div className="mt-3 flex items-center gap-5">
+        <div className="relative size-20 shrink-0">
+          <svg viewBox="0 0 80 80" className="size-full -rotate-90">
+            <circle {...ring} className="stroke-accent-soft" />
+            <circle
+              {...ring}
+              pathLength={100}
+              strokeDasharray="42 100"
+              strokeLinecap="round"
+              className="stroke-accent"
+            />
+          </svg>
+          <span className="absolute inset-0 grid place-content-center font-semibold">42%</span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {terms.map(({ term, found }) => (
+            <span
+              key={term}
+              className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm ${
+                found ? "border-good/40 bg-good-soft" : "border-gap/40 bg-gap-soft"
+              }`}
+            >
+              {found ? (
+                <Check size={14} className="text-good" />
+              ) : (
+                <Plus size={14} className="text-gap" />
+              )}
+              {term}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function EmptyResults() {
   const outputs = [
@@ -23,12 +72,13 @@ export function EmptyResults() {
     },
   ];
   return (
-    <div>
+    <div className="my-auto">
       <h2 className="text-xl font-semibold tracking-tight">Your results will appear here</h2>
       <p className="mt-2 text-muted">
         Add a resume and a job description, or load both samples to see how it works.
       </p>
-      <dl className="mt-8 space-y-6">
+      <ExampleResult />
+      <dl className="mt-6 space-y-5">
         {outputs.map(({ Icon, term, description }) => (
           <div key={term} className="relative min-h-11 pl-15">
             <dt className="font-medium">
@@ -41,6 +91,14 @@ export function EmptyResults() {
           </div>
         ))}
       </dl>
+      <div className="mt-6 border-t border-line pt-6">
+        <h3 className="font-medium">For the best result</h3>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted marker:text-control">
+          <li>Use a PDF with selectable text, not a scan or photo.</li>
+          <li>Paste the whole job posting, including the requirements.</li>
+          <li>Only add missing terms that match your real experience.</li>
+        </ul>
+      </div>
     </div>
   );
 }

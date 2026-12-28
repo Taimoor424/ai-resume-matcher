@@ -126,11 +126,11 @@ export default function App() {
         </div>
       </header>
 
-      <main className="relative mx-auto -mt-16 grid max-w-6xl items-start gap-6 px-4 pb-12 sm:px-6 lg:grid-cols-[5fr_6fr]">
+      <main className="relative mx-auto -mt-16 grid max-w-6xl gap-6 px-4 pb-12 sm:px-6 lg:grid-cols-2">
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="space-y-6 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6"
+          className="flex flex-col gap-6 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6"
         >
           <div>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -155,7 +155,7 @@ export default function App() {
             />
           </div>
 
-          <div>
+          <div className="flex grow flex-col">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <label htmlFor="job-description" className="font-medium">
                 Job description
@@ -176,7 +176,7 @@ export default function App() {
               disabled={loading}
               rows={11}
               placeholder="Paste the full job posting here"
-              className="block w-full resize-y rounded-lg border border-control bg-sunken p-4 leading-relaxed placeholder:text-muted disabled:opacity-60"
+              className="block w-full grow resize-y rounded-lg border border-control bg-sunken p-4 leading-relaxed placeholder:text-muted disabled:opacity-60"
             />
           </div>
 
@@ -210,7 +210,7 @@ export default function App() {
           aria-label="Results"
           aria-live="polite"
           aria-busy={loading}
-          className="scroll-mt-4 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-8"
+          className="flex scroll-mt-4 flex-col rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6"
         >
           {loading ? (
             <LoadingResults />

@@ -55,12 +55,22 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. The port is fixed because the backend only accepts browser requests from that address.
+Open http://localhost:5173. The port is fixed because, by default, the backend only accepts browser requests from that address.
 
 ### Troubleshooting
 
 - **"Can't reach the analysis server":** the backend isn't running, or isn't on port 8000. To use another address, copy `frontend/.env.example` to `frontend/.env`, change `VITE_API_URL`, and restart the frontend.
 - **`CERTIFICATE_VERIFY_FAILED` from pip:** antivirus software or a company proxy may be inspecting HTTPS traffic. Add `--use-feature=truststore` to the `pip install` command so that pip uses your system's certificates.
+
+## Deploy to Vercel
+
+Deploy the two halves as separate Vercel projects, both imported from this repository.
+
+1. **Backend:** import the repository with **Root Directory** set to `backend`. Vercel detects FastAPI. Deploy, then note the production address.
+2. **Frontend:** import the repository again with **Root Directory** set to `frontend`. Before deploying, add the environment variable `VITE_API_URL` with the backend's address, such as `https://your-backend.vercel.app`.
+3. **Connect them:** in the backend project, add the environment variable `ALLOWED_ORIGINS` with the frontend's address, such as `https://your-frontend.vercel.app`. Then redeploy the backend.
+
+Both variables only take effect on a new deployment. `ALLOWED_ORIGINS` accepts several addresses separated by commas. Vercel preview deployments have their own addresses, so they can't call the backend unless you add them.
 
 ## How it works
 
@@ -79,7 +89,7 @@ It runs on the CPU with no model to download, and it doesn't store resumes.
 
 ## API
 
-`POST /api/analyze` takes `multipart/form-data` with two fields: `file` (a PDF up to 10 MB) and `job_description` (text).
+`POST /api/analyze` takes `multipart/form-data` with two fields: `file` (a PDF up to 4 MB) and `job_description` (text).
 
 ```json
 {

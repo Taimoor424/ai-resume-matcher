@@ -8,7 +8,7 @@ export interface Analysis {
 
 const API_URL = (import.meta.env.VITE_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 const TIMEOUT_MS = 30_000;
-const MAX_FILE_BYTES = 10 * 1024 * 1024; // keep in step with backend/main.py
+const MAX_FILE_BYTES = 4 * 1024 * 1024; // keep in step with backend/main.py
 
 /** Returns a message if the file would be rejected by the backend, otherwise null. */
 export function validateResume(file: File): string | null {
@@ -16,7 +16,7 @@ export function validateResume(file: File): string | null {
     return "That file isn't a PDF. Export your resume as a PDF and try again.";
   }
   if (file.size === 0) return "That PDF is empty. Choose another file.";
-  if (file.size > MAX_FILE_BYTES) return "That PDF is over 10 MB. Choose a smaller file.";
+  if (file.size > MAX_FILE_BYTES) return "That PDF is over 4 MB. Choose a smaller file.";
   return null;
 }
 

@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pypdf import PdfReader, PdfWriter
 
-from main import MAX_FILE_BYTES, app
+from main import MAX_FILE_BYTES, app, parse_origins
 from pdf_factory import make_pdf
 
 client = TestClient(app)
@@ -88,3 +88,10 @@ def test_cors(origin, allowed):
         headers={"Origin": origin, "Access-Control-Request-Method": "POST"},
     )
     assert (response.headers.get("access-control-allow-origin") == origin) is allowed
+
+
+def test_parse_origins():
+    assert parse_origins("https://a.vercel.app/, http://localhost:5173,") == [
+        "https://a.vercel.app",
+        "http://localhost:5173",
+    ]

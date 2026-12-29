@@ -1,5 +1,7 @@
 """FastAPI application for the AI Resume & Job Matcher."""
 
+import os
+
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,12 +11,19 @@ from pydantic import BaseModel
 from ml_engine import EmptyTextError, analyze
 from pdf_utils import PDFExtractionError, extract_text
 
-MAX_FILE_BYTES = 10 * 1024 * 1024
+# Vercel rejects requests over 4.5 MB, so stay below that with room for the job description.
+MAX_FILE_BYTES = 4 * 1024 * 1024
+
+
+def parse_origins(value: str) -> list[str]:
+    """Split a comma-separated list; browsers send origins without a trailing slash."""
+    return [origin.strip().rstrip("/") for origin in value.split(",") if origin.strip()]
+
 
 app = FastAPI(title="AI Resume & Job Matcher")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=parse_origins(os.getenv("ALLOWED_ORIGINS", "http://localhost:5173")),
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -49,7 +58,7 @@ def analyze_resume(file: UploadFile = File(...), job_description: str = Form(...
     if not data:
         raise HTTPException(400, "The uploaded file is empty.")
     if len(data) > MAX_FILE_BYTES:
-        raise HTTPException(400, "The file is too large. The limit is 10 MB.")
+        raise HTTPException(400, "The file is too large. The limit is 4 MB.")
 
     try:
         return analyze(extract_text(data), job_description)

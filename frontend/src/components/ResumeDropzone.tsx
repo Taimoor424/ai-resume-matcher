@@ -63,7 +63,7 @@ export function ResumeDropzone({ file, disabled, onSelect, onClear }: Props) {
             {file ? file.name : dragging ? "Drop to add your resume" : "Drop your resume here"}
           </span>
           <span className="block text-sm text-muted">
-            {file ? `${formatSize(file.size)}. Click to replace.` : "or click to choose a PDF, up to 10 MB"}
+            {file ? `${formatSize(file.size)}. Click to replace.` : "or click to choose a PDF, up to 4 MB"}
           </span>
         </span>
       </label>
